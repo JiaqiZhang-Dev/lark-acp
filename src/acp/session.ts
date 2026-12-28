@@ -33,11 +33,20 @@ export interface SessionManagerOpts {
   storageDir: string;
   idleTimeoutMs: number;
   maxConcurrentUsers: number;
+  resumeStoredSessions: boolean;
   showThoughts: boolean;
   log: (msg: string) => void;
   onReply: (messageId: string, chatId: string, text: string) => Promise<void>;
   onTyping: (messageId: string) => Promise<string | null>;
   onStopTyping: (messageId: string, reactionId: string) => Promise<void>;
+}
+
+export function getStoredSession(
+  store: Pick<SessionStore, "get">,
+  userId: string,
+  resumeStoredSessions: boolean,
+): ReturnType<SessionStore["get"]> {
+  return resumeStoredSessions ? store.get(userId) : undefined;
 }
 
 /** Maps agent presets to auth remediation hints. */
@@ -118,9 +127,9 @@ export class SessionManager {
       log: (msg: string) => this.opts.log(`[${userId}] ${msg}`),
     };
 
-    // Try to resume a previous session from the store
+    // A fresh run replaces the stored mapping only after the new session starts successfully.
     let agentInfo: AgentProcessInfo;
-    const previous = this.store.get(userId);
+    const previous = getStoredSession(this.store, userId, this.opts.resumeStoredSessions);
     if (previous) {
       this.opts.log(`[${userId}] Found previous session ${previous.sessionId}, attempting resume...`);
       const result = await spawnAndResumeAgent(spawnOpts, previous.sessionId);
@@ -131,6 +140,9 @@ export class SessionManager {
         this.opts.log(`[${userId}] Could not resume, started new session ${agentInfo.sessionId}`);
       }
     } else {
+      if (!this.opts.resumeStoredSessions) {
+        this.opts.log(`[${userId}] Fresh session requested; skipping stored session`);
+      }
       agentInfo = await spawnAgent(spawnOpts);
     }
 

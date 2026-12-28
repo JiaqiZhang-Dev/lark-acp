@@ -20,6 +20,10 @@ export interface FeishuClientOpts {
   appSecret: string;
 }
 
+export function buildBotChatLink(openId: string): string {
+  return `https://applink.feishu.cn/client/chat/open?openId=${encodeURIComponent(openId)}`;
+}
+
 export class FeishuClient {
   private client: Lark.Client;
 
@@ -80,7 +84,7 @@ export class FeishuClient {
       });
       const openId: string | undefined = res?.bot?.open_id;
       if (openId) {
-        return `https://applink.feishu.cn/client/chat/open?botId=${openId}`;
+        return buildBotChatLink(openId);
       }
     } catch {
       // non-fatal

@@ -45,6 +45,7 @@ Options:
   --setup              Re-run the interactive Feishu credentials setup before starting
   --idle-timeout <m>   Evict idle sessions after <m> minutes (default: 1440, 0 = never)
   --max-sessions <n>   Max concurrent user sessions (default: 10, min: 1)
+  --fresh-session      Do not resume stored ACP sessions during this run
   --hide-thoughts      Do not forward agent thought chunks to Feishu
   -h, --help           Show this help message and exit
   -v, --version        Show version and exit
@@ -65,13 +66,14 @@ interface CliArgs {
   runSetup: boolean;
   idleTimeout?: number;
   maxSessions?: number;
+  freshSession: boolean;
   hideThoughts: boolean;
   help: boolean;
   version: boolean;
 }
 
 function parseArgs(argv: string[]): CliArgs {
-  const result: CliArgs = { runSetup: false, hideThoughts: false, help: false, version: false };
+  const result: CliArgs = { runSetup: false, freshSession: false, hideThoughts: false, help: false, version: false };
   const args = argv.slice(2);
   let i = 0;
 
@@ -120,6 +122,7 @@ function parseArgs(argv: string[]): CliArgs {
         result.maxSessions = n;
         break;
       }
+      case "--fresh-session": result.freshSession = true; break;
       case "--hide-thoughts": result.hideThoughts = true; break;
       case "-h": case "--help":    result.help = true; break;
       case "-v": case "--version": result.version = true; break;
@@ -245,6 +248,7 @@ async function main(): Promise<void> {
   if (args.cwd) config.agent.cwd = path.resolve(args.cwd);
   if (args.idleTimeout !== undefined) config.session.idleTimeoutMs = args.idleTimeout * 60_000;
   if (args.maxSessions !== undefined) config.session.maxConcurrentUsers = args.maxSessions;
+  if (args.freshSession) config.session.resumeStoredSessions = false;
   if (args.hideThoughts) config.agent.showThoughts = false;
 
   const bridge = new FeishuAcpBridge(config, log);

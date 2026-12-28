@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Added `--fresh-session` to skip stale persisted ACP sessions and replace each mapping after a new session starts.
+
+### Fixed
+
+- Fixed generated Feishu Bot AppLinks to use the supported `openId` parameter.
+
 ## 0.4.0 - 2026-12-28
 
 ### Added

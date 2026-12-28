@@ -38,6 +38,7 @@ export class FeishuAcpBridge {
       storageDir: this.config.storage.dir,
       idleTimeoutMs: this.config.session.idleTimeoutMs,
       maxConcurrentUsers: this.config.session.maxConcurrentUsers,
+      resumeStoredSessions: this.config.session.resumeStoredSessions !== false,
       showThoughts: this.config.agent.showThoughts,
       log: this.log,
       onReply: (messageId, chatId, text) => this.sendReply(messageId, chatId, text),
