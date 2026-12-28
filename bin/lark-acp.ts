@@ -24,7 +24,7 @@ import {
 } from "../src/config.js";
 import { runSetup } from "../src/feishu/setup.js";
 
-const VERSION = "0.4.0";
+const VERSION = "0.4.1";
 
 function usage(): void {
   const presets = Object.keys(BUILT_IN_AGENTS).join(", ");
