@@ -1,0 +1,38 @@
+name: Usage feedback
+description: Share a real use case, integration result, or improvement request.
+title: "[Feedback]: "
+labels:
+  - feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Real usage feedback helps prioritize improvements. Do not include private messages, credentials, or internal company information.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Explain what you use lark-acp for and which agent you connect.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Describe what worked, what did not work, and any measurable benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested improvement
+      description: Describe the smallest change that would improve your experience.
+  - type: dropdown
+    id: sharing
+    attributes:
+      label: May this public issue be referenced as a usage example?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true

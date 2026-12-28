@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Added Windows and Linux CI checks for dependency installation, TypeScript compilation, CLI startup, and npm package contents.
+- Added an MIT license, contribution guide, structured bug report, and usage feedback forms.
+- Added security, privacy, and troubleshooting guidance for local credentials, session data, agent permissions, and working-directory access.
+
+### Changed
+
+- Aligned the supported Node.js versions with the runtime requirements of the prompt dependency.
+
+### Security
+
+- Updated the Lark SDK, setup CLI, prompts, and Zod dependencies.
+- Pinned patched transitive versions of `protobufjs`, `qs`, and `ws`.
+
 ## 0.3.0
 
 ### Features

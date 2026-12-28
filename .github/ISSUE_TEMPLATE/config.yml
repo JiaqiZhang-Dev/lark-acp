@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feishu Open Platform documentation
+    url: https://open.feishu.cn/document/
+    about: Check Feishu app, bot, permission, and event-subscription documentation.
