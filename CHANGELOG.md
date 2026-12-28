@@ -5,6 +5,7 @@
 ### Added
 
 - Added Windows and Linux CI checks for dependency installation, TypeScript compilation, CLI startup, and npm package contents.
+- Added a manual GitHub Actions workflow for token-free npm trusted publishing from `main`.
 - Added an MIT license, contribution guide, structured bug report, and usage feedback forms.
 - Added security, privacy, and troubleshooting guidance for local credentials, session data, agent permissions, and working-directory access.
 
