@@ -21,6 +21,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test test/e2e-regressions.test.mjs",
     "prepack": "npm run build",
     "start": "node dist/bin/lark-acp.js",
     "dev": "tsc --watch"

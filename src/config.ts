@@ -30,6 +30,7 @@ export interface FeishuAcpConfig {
   session: {
     idleTimeoutMs: number;
     maxConcurrentUsers: number;
+    resumeStoredSessions?: boolean;
   };
   storage: {
     dir: string;
@@ -86,6 +87,7 @@ export function defaultConfig(): FeishuAcpConfig {
     session: {
       idleTimeoutMs: 1440 * 60_000, // 24h
       maxConcurrentUsers: 10,
+      resumeStoredSessions: true,
     },
     storage: { dir: defaultStorageDir() },
   };

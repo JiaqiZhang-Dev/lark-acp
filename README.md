@@ -64,6 +64,7 @@ npx feishu-acp --agent "npx my-agent --acp"
 | `--setup` | Re-run Feishu bot setup | — |
 | `--idle-timeout <min>` | Session idle timeout in minutes (`0` = unlimited) | `1440` |
 | `--max-sessions <n>` | Max concurrent user sessions | `10` |
+| `--fresh-session` | Do not resume stored ACP sessions during this run; new sessions still replace stored mappings | — |
 | `--hide-thoughts` | Don't forward agent reasoning to Feishu | — |
 
 ## Feishu App Setup
@@ -102,6 +103,14 @@ Set the working directory explicitly:
 
 ```bash
 npx feishu-acp@latest --agent copilot --cwd /path/to/project
+```
+
+### A restored agent session uses stale context or an unavailable model
+
+Start the bridge with `--fresh-session`. While that process runs, it creates new ACP sessions instead of restoring persisted ones. Each successfully created session replaces that user's stored mapping.
+
+```bash
+npx feishu-acp@latest --agent copilot --fresh-session
 ```
 
 ### The CLI reports an unknown option
